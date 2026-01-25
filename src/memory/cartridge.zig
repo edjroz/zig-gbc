@@ -366,13 +366,13 @@ pub const Cartridge = struct {
     pub fn loadSave(self: *Cartridge, path: []const u8) !void {
         if (!self.info.has_battery or self.ram.len == 0) return;
 
+        // Store path for saving later (even if load fails)
+        self.save_path = try self.allocator.dupe(u8, path);
+
+        // Try to load existing save (ignore if doesn't exist)
         const file = std.fs.cwd().openFile(path, .{}) catch return;
         defer file.close();
-
         _ = file.readAll(self.ram) catch return;
-
-        // Store path for saving later
-        self.save_path = try self.allocator.dupe(u8, path);
     }
 
     /// Save RAM to file
