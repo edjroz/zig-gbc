@@ -92,9 +92,8 @@ pub const Ppu = struct {
         var remaining = cycles;
         while (remaining > 0) {
             remaining -= 1;
-            self.dot += 1;
-
-            self.updateMode();
+            self.updateMode();    // Check mode at CURRENT dot value
+            self.dot += 1;        // Then increment
 
             if (self.dot >= DOTS_PER_LINE) {
                 self.dot = 0;
